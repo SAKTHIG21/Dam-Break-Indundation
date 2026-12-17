@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>FloodGuard - Dam Break Monitoring</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- LOGIN PAGE -->
+
+<div id="login" class="card">
+<h1>🌊 FLOODGUARD</h1>
+<h2>Dam Break Inundation Monitoring System</h2>
+<p>Enter your details to access the website</p>
+
+<input id="uname" placeholder="Enter Your Name">
+
+<select id="role" onchange="checkRole()">
+<option value="viewer">Viewer</option>
+<option value="admin">Admin</option>
+</select>
+
+<div id="codeBox" style="display:none">
+<input id="accessCode" type="password"
+placeholder="Enter Admin Access Code">
+</div>
+
+<br>
+<button onclick="login()">Enter Website</button>
+<p id="error" class="error"></p>
+</div>
+
+<!-- MAIN WEBSITE -->
+
+<div id="site" style="display:none">
+
+<header>
+<h1>🌊 FLOODGUARD</h1>
+<h3>Dam Break Inundation Monitoring System</h3>
+<p>PS ID: 26161 | Disaster Management</p>
+</header>
+
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('concept')">Concept View</button>
+<button onclick="show('dashboard')">Dashboard</button>
+<button onclick="show('data')">Daily Data</button>
+<button onclick="show('simulation')">Simulation</button>
+<button onclick="show('affected')">Affected Areas</button>
+<button onclick="show('alerts')">Emergency Alerts</button>
+<button onclick="show('report')">Reports</button>
+<button onclick="logout()">Logout</button>
+</nav>
+
+<section id="home">
+<div class="card">
+<h2>Welcome to FloodGuard</h2>
+<h3>Protect Lives. Predict Floods.</h3>
+<p>A smart dam break monitoring and flood warning
+framework for disaster management.</p>
+<p>Select a heading above to explore the website.</p>
+</div>
+</section>
+
+<section id="concept">
+<h2>Concept View</h2>
+<div class="card">
+<p>This project focuses on dam failure,
+sudden water release and downstream flooding.</p>
+<h3>Objectives</h3>
+<ul>
+<li>Monitor river and dam conditions.</li>
+<li>Estimate flood inundation.</li>
+<li>Identify potentially affected areas.</li>
+<li>Support emergency response.</li>
+</ul>
+<h3>Technology</h3>
+<p>DEM, satellite imagery, hydrological data,
+Smooth Particle Hydrodynamics and Delft3D.</p>
+</div>
+</section>
+
+<section id="dashboard">
+<h2>Monitoring Dashboard</h2>
+<div class="card">
+<h3>User Details</h3>
+<p id="profile"></p>
+</div>
+<div class="card">
+<h3>Latest Water Level</h3>
+<h1 id="level">No data</h1>
+</div>
+<div class="card">
+<h3>Latest River</h3>
+<p id="riverName">No data</p>
+</div>
+<div class="card">
+<h3>Monitoring Status</h3>
+<p id="status" class="safe">Waiting for data</p>
+</div>
+<div class="card alert">
+<h3>Emergency Alert</h3>
+<p id="alertBox">No emergency alert recorded.</p>
+</div>
+</section>
+
+<section id="data">
+<h2>Daily Flood Data</h2>
+<div class="card" id="adminForm">
+<h3>Admin Data Entry</h3>
+<input id="river" placeholder="River Name"><br>
+<input id="water" type="number"
+placeholder="Water Level (metres)"><br>
+<input id="date" type="date"><br>
+<textarea id="notes" placeholder="Observations"></textarea><br>
+<button onclick="addData()">Save Data</button>
+</div>
+<div class="card">
+<h3>Recorded Flood Data</h3>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>River</th>
+<th>Water Level</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody id="records"></tbody>
+</table>
+</div>
+</section>
+
+<section id="simulation">
+<h2>Dam Break Simulation</h2>
+<div class="card">
+<h3>Working Model</h3>
+<p>Input: River water level and dam break scenario.</p>
+<p>Output: Estimated flood flow and inundation information.</p>
+<p>Real simulation requires integration with
+SPH and Delft3D modelling software.</p>
+</div>
+</section>
+
+<section id="affected">
+<h2>Potentially Affected Areas</h2>
+<div class="card" id="areaForm">
+<h3>Add Affected Area</h3>
+<input id="area" placeholder="Enter Village / Area Name">
+<button onclick="addArea()">Add Area</button>
+</div>
+<div class="card">
+<h3>Affected Area List</h3>
+<ul id="areas"></ul>
+</div>
+</section>
+
+<section id="alerts">
+<h2>Emergency Alert Centre</h2>
+<div class="card" id="alertForm">
+<h3>Publish Emergency Alert</h3>
+<textarea id="message"
+placeholder="Enter emergency message"></textarea><br>
+<button onclick="sendAlert()">Publish Alert</button>
+</div>
+<div class="card alert">
+<h3>Published Alert</h3>
+<p id="alertView">No emergency alert.</p>
+</div>
+</section>
+
+<section id="report">
+<h2>Daily Flood Report</h2>
+<div class="card">
+<h3>Flood Monitoring Report</h3>
+<p id="reportUser"></p>
+<p id="reportDate"></p>
+<p id="reportLevel"></p>
+<p id="reportAlert"></p>
+<button onclick="window.print()">Print Daily Report</button>
+</div>
+</section>
+
+<footer>
+FloodGuard | Dam Break Modelling | PS 26161
+</footer>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
