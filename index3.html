@@ -1,0 +1,552 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>FloodGuard - Dam Break Monitoring</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#101a35;
+ color:white;
+}
+header{
+ background:#18264b;
+ padding:25px;
+ text-align:center;
+}
+header h1{color:#42d9f5}
+nav{
+ background:#222e58;
+ padding:12px;
+ text-align:center;
+}
+button{
+ background:#16bde0;
+ color:#07152c;
+ border:0;
+ padding:10px 14px;
+ margin:5px;
+ border-radius:7px;
+ cursor:pointer;
+ font-weight:bold;
+}
+section{display:none;padding:22px}
+#home{display:block}
+.card{
+ background:#202f55;
+ padding:20px;
+ margin:12px 0;
+ border-radius:12px;
+}
+h2{color:#49d8f5}
+input,select,textarea{
+ padding:11px;
+ margin:7px 0;
+ width:90%;
+ max-width:400px;
+ border:0;
+ border-radius:6px;
+}
+textarea{height:75px}
+.alert{
+ background:#a82038;
+ padding:18px;
+ border-radius:10px;
+}
+.safe{color:#53edac}
+table{
+ width:100%;
+ border-collapse:collapse;
+ margin-top:15px;
+}
+td,th{
+ padding:10px;
+ border:1px solid #687694;
+}
+footer{
+ text-align:center;
+ padding:20px;
+ color:#aabbdc;
+}
+@media print{
+ nav,button,#login,footer,.no-print{display:none!important}
+ body{background:white;color:black}
+ .card{background:white;color:black}
+ section{display:block!important}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN PAGE -->
+
+<div id="login" class="card">
+<h1 style="color:#42d9f5">🌊 FLOODGUARD</h1>
+<h2>Dam Break Monitoring System</h2>
+<p>Enter your details to access the website</p>
+
+<input id="uname" placeholder="Enter Your Name">
+
+<select id="role" onchange="checkRole()">
+<option value="viewer">Viewer</option>
+<option value="admin">Admin</option>
+</select>
+
+<div id="codeBox" style="display:none">
+<input id="accessCode" type="password"
+placeholder="Enter Admin Access Code">
+</div>
+
+<br>
+<button onclick="login()">Enter Website</button>
+<p id="error" style="color:#ff7070"></p>
+</div>
+
+<!-- MAIN WEBSITE -->
+
+<div id="site" style="display:none">
+
+<header>
+<h1>🌊 FLOODGUARD</h1>
+<h3>Dam Break Inundation Monitoring System</h3>
+<p>PS ID: 26161 | Disaster Management</p>
+</header>
+
+<nav>
+<button onclick="show('home')">Home</button>
+<button onclick="show('concept')">Concept View</button>
+<button onclick="show('dashboard')">Dashboard</button>
+<button onclick="show('data')">Daily Data</button>
+<button onclick="show('simulation')">Simulation</button>
+<button onclick="show('affected')">Affected Areas</button>
+<button onclick="show('alerts')">Emergency Alerts</button>
+<button onclick="show('report')">Reports</button>
+<button onclick="logout()">Logout</button>
+</nav>
+
+<!-- HOME -->
+
+<section id="home">
+<div class="card">
+<h2>Welcome to FloodGuard</h2>
+<h3>Protect Lives. Predict Floods.</h3>
+<p>A smart dam break monitoring and flood
+warning framework for disaster management.</p>
+<p>Select a heading above to explore the website.</p>
+</div>
+</section>
+
+<!-- CONCEPT -->
+
+<section id="concept">
+<h2>Concept View</h2>
+<div class="card">
+<p>This project focuses on dam failure,
+sudden water release and downstream flooding.</p>
+<h3>Objectives</h3>
+<ul>
+<li>Monitor river and dam conditions.</li>
+<li>Estimate flood inundation.</li>
+<li>Identify potentially affected areas.</li>
+<li>Support emergency response.</li>
+</ul>
+<h3>Technology</h3>
+<p>DEM, satellite imagery, hydrological data,
+Smooth Particle Hydrodynamics and Delft3D.</p>
+</div>
+</section>
+
+<!-- DASHBOARD -->
+
+<section id="dashboard">
+<h2>Monitoring Dashboard</h2>
+
+<div class="card">
+<h3>User Details</h3>
+<p id="profile"></p>
+</div>
+
+<div class="card">
+<h3>Latest Water Level</h3>
+<h1 id="level">No data</h1>
+</div>
+
+<div class="card">
+<h3>Latest River</h3>
+<p id="riverName">No data</p>
+</div>
+
+<div class="card">
+<h3>Monitoring Status</h3>
+<p id="status" class="safe">Waiting for data</p>
+</div>
+
+<div class="card alert">
+<h3>Emergency Alert</h3>
+<p id="alertBox">No emergency alert recorded.</p>
+</div>
+</section>
+
+<!-- DAILY DATA -->
+
+<section id="data">
+<h2>Daily Flood Data</h2>
+
+<div class="card" id="adminForm">
+<h3>Admin Data Entry</h3>
+
+<input id="river" placeholder="River Name"><br>
+<input id="water" type="number"
+placeholder="Water Level (metres)"><br>
+<input id="date" type="date"><br>
+<textarea id="notes"
+placeholder="Observations"></textarea><br>
+
+<button onclick="addData()">Save Data</button>
+</div>
+
+<div class="card">
+<h3>Recorded Flood Data</h3>
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>River</th>
+<th>Water Level</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody id="records"></tbody>
+</table>
+</div>
+</section>
+
+<!-- SIMULATION -->
+
+<section id="simulation">
+<h2>Dam Break Simulation</h2>
+
+<div class="card">
+<h3>Working Model</h3>
+<p>Input: River water level and dam break scenario.</p>
+<p>Output: Estimated flood flow and inundation information.</p>
+<p>Real simulation requires integration with
+SPH and Delft3D modelling software.</p>
+</div>
+</section>
+
+<!-- AFFECTED AREAS -->
+
+<section id="affected">
+<h2>Potentially Affected Areas</h2>
+
+<div class="card" id="areaForm">
+<h3>Add Affected Area</h3>
+<input id="area" placeholder="Enter Village / Area Name">
+<button onclick="addArea()">Add Area</button>
+</div>
+
+<div class="card">
+<h3>Affected Area List</h3>
+<ul id="areas"></ul>
+</div>
+</section>
+
+<!-- EMERGENCY ALERT -->
+
+<section id="alerts">
+<h2>Emergency Alert Centre</h2>
+
+<div class="card" id="alertForm">
+<h3>Publish Emergency Alert</h3>
+<textarea id="message"
+placeholder="Enter emergency message"></textarea><br>
+<button onclick="sendAlert()">Publish Alert</button>
+</div>
+
+<div class="card alert">
+<h3>Published Alert</h3>
+<p id="alertView">No emergency alert.</p>
+</div>
+</section>
+
+<!-- REPORT -->
+
+<section id="report">
+<h2>Daily Flood Report</h2>
+<div class="card">
+<h3>Flood Monitoring Report</h3>
+<p id="reportUser"></p>
+<p id="reportDate"></p>
+<p id="reportLevel"></p>
+<p id="reportAlert"></p>
+<button onclick="window.print()">Print Daily Report</button>
+</div>
+</section>
+
+<footer>
+FloodGuard | Dam Break Modelling | PS 26161
+</footer>
+
+</div>
+
+<script>
+
+// ADMIN ACCESS CODE
+const ADMIN_CODE = "0314";
+
+let userRole = "viewer";
+
+let records = JSON.parse(
+ localStorage.getItem("records") || "[]"
+);
+
+let areas = JSON.parse(
+ localStorage.getItem("areas") || "[]"
+);
+
+let alertText = localStorage.getItem("alertText") || "";
+
+let currentName = "";
+
+// SHOW ADMIN CODE FIELD
+
+function checkRole(){
+ let role = document.getElementById("role").value;
+
+ document.getElementById("codeBox").style.display =
+ role === "admin" ? "block" : "none";
+}
+
+// LOGIN
+
+function login(){
+
+ let name = document.getElementById("uname").value.trim();
+ let role = document.getElementById("role").value;
+ let code = document.getElementById("accessCode").value;
+
+ let error = document.getElementById("error");
+
+ if(!name){
+  error.innerText = "Please enter your name";
+  return;
+ }
+
+ if(role === "admin" && code !== ADMIN_CODE){
+  error.innerText = "Incorrect Admin Code!";
+  return;
+ }
+
+ currentName = name;
+ userRole = role;
+
+ document.getElementById("profile").innerText =
+ name + " | " + role.toUpperCase();
+
+ document.getElementById("login").style.display = "none";
+ document.getElementById("site").style.display = "block";
+
+ document.getElementById("adminForm").style.display =
+ role === "admin" ? "block" : "none";
+
+ document.getElementById("areaForm").style.display =
+ role === "admin" ? "block" : "none";
+
+ document.getElementById("alertForm").style.display =
+ role === "admin" ? "block" : "none";
+
+ render();
+}
+
+// LOGOUT
+
+function logout(){
+ document.getElementById("site").style.display = "none";
+ document.getElementById("login").style.display = "block";
+ document.getElementById("uname").value = "";
+ document.getElementById("accessCode").value = "";
+ document.getElementById("error").innerText = "";
+ document.getElementById("role").value = "viewer";
+ checkRole();
+}
+
+// NAVIGATION
+
+function show(id){
+ document.querySelectorAll("section").forEach(s=>{
+  s.style.display = "none";
+ });
+ document.getElementById(id).style.display = "block";
+
+ if(id === "report"){
+  updateReport();
+ }
+}
+
+// ADD DAILY DATA
+
+function addData(){
+
+ if(userRole !== "admin"){
+  alert("Admin access only!");
+  return;
+ }
+
+ let r = document.getElementById("river").value.trim();
+ let w = document.getElementById("water").value;
+ let d = document.getElementById("date").value;
+ let n = document.getElementById("notes").value.trim();
+
+ if(!r || w === "" || !d){
+  alert("Please fill all required fields");
+  return;
+ }
+
+ records.push({r,w,d,n});
+
+ localStorage.setItem("records",JSON.stringify(records));
+
+ render();
+
+ document.getElementById("river").value = "";
+ document.getElementById("water").value = "";
+ document.getElementById("date").value = "";
+ document.getElementById("notes").value = "";
+
+ alert("Daily data saved successfully!");
+}
+
+// PUBLISH ALERT
+
+function sendAlert(){
+
+ if(userRole !== "admin"){
+  alert("Admin access only!");
+  return;
+ }
+
+ let m = document.getElementById("message").value.trim();
+
+ if(!m){
+  alert("Enter an emergency message");
+  return;
+ }
+
+ alertText = m;
+
+ localStorage.setItem("alertText",m);
+
+ document.getElementById("message").value = "";
+
+ render();
+
+ alert("Emergency alert published!");
+}
+
+// ADD AFFECTED AREA
+
+function addArea(){
+
+ if(userRole !== "admin"){
+  alert("Admin access only!");
+  return;
+ }
+
+ let a = document.getElementById("area").value.trim();
+
+ if(!a){
+  alert("Enter an area name");
+  return;
+ }
+
+ areas.push(a);
+
+ localStorage.setItem("areas",JSON.stringify(areas));
+
+ document.getElementById("area").value = "";
+
+ render();
+}
+
+// SAFE TEXT DISPLAY
+
+function addText(parent,text){
+ let item = document.createElement("td");
+ item.textContent = text;
+ parent.appendChild(item);
+}
+
+// DISPLAY DATA
+
+function render(){
+
+ let table = document.getElementById("records");
+ table.replaceChildren();
+
+ records.forEach(x=>{
+  let tr = document.createElement("tr");
+
+  addText(tr,x.d);
+  addText(tr,x.r);
+  addText(tr,x.w+" m");
+  addText(tr,x.n);
+
+  table.appendChild(tr);
+ });
+
+ let last = records[records.length-1];
+
+ document.getElementById("level").innerText =
+ last ? last.w+" metres" : "No data";
+
+ document.getElementById("riverName").innerText =
+ last ? last.r : "No data";
+
+ document.getElementById("status").innerText =
+ last ? "Data recorded successfully" : "Waiting for data";
+
+ let areaList = document.getElementById("areas");
+ areaList.replaceChildren();
+
+ areas.forEach(a=>{
+  let li = document.createElement("li");
+  li.textContent = a;
+  areaList.appendChild(li);
+ });
+
+ document.getElementById("alertView").textContent =
+ alertText || "No emergency alert.";
+
+ document.getElementById("alertBox").textContent =
+ alertText || "No emergency alert recorded.";
+}
+
+// REPORT
+
+function updateReport(){
+
+ let last = records[records.length-1];
+
+ document.getElementById("reportUser").innerText =
+ "Prepared for: " + currentName;
+
+ document.getElementById("reportDate").innerText =
+ "Report date: " + new Date().toLocaleDateString();
+
+ document.getElementById("reportLevel").innerText =
+ last ? "River: "+last.r+
+ " | Water Level: "+last.w+" metres"
+ : "No water level data available.";
+
+ document.getElementById("reportAlert").innerText =
+ "Emergency Alert: " + (alertText || "No alert");
+}
+
+</script>
+</body>
+</html>
